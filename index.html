@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noveight — Galerie d’art vestimentaire</title>
+  <meta name="description" content="Noveight — Chaque vêtement est une œuvre d’art unique. Galerie d’art digitale minimaliste, élégante, intemporelle." />
+  <meta name="theme-color" content="#0b0b0b" />
+    <style>
+        
+:root{
+    --bg:#0b0b0b;           /* noir profond */
+    --ink:#e9e7e4;         /* blanc cassé */
+    --muted:#b8b6b2;       /* gris/lin */
+    --line:#2a2a2a;        /* gris foncé */
+    --accent:#d2c8b8;      /* beige doux */
+    --accent-ink:#111;     
+    --maxw:1200px;
+    --fw-serif: "Ibarra Real Nova", "Cormorant Garamond", "Georgia", serif;
+    --fw-sans:  ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+*{
+    box-sizing:border-box
+}
+
+html,body{
+    height:100%
+}
+
+body{
+    margin:0; 
+    background:var(--bg); 
+    color:var(--ink); 
+    font-family:var(--fw-sans);
+    line-height:1.55; 
+    letter-spacing:.2px; 
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+
+img,video{
+    max-width:100%; 
+    display:block
+}
+
+a{
+    color:inherit; 
+    text-decoration:none
+}
+
+.container{
+    max-width:var(--maxw); 
+    margin-inline:auto; 
+    padding:0 20px
+}
+:focus{
+    outline:none; 
+    box-shadow:0 0 0 3px rgba(255,255,255,.2)
+}
+.visually-hidden{
+    position:absolute!important;
+    height:1px; width:1px; 
+    overflow:hidden; clip:rect(1px,1px,1px,1px); 
+    color: #fff !important;
+}
+
+/* Header */
+    
+header{
+    position:fixed; 
+    inset:0 0 auto 0; 
+    z-index:50; 
+    backdrop-filter:saturate(130%) blur(8px);
+    background:linear-gradient(to bottom, rgba(11,11,11,.75), rgba(11,11,11,.25), rgba(11,11,11,0));
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.nav{
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    gap:20px; 
+    padding:14px 20px
+}
+
+.brand{
+    display:flex; 
+    align-items:center; 
+    gap:12px
+}
+
+.brand__mark{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background: #b8b6b2 url('C:/Users/OGBS/OneDrive/Bureau/Noveight/img/Llarge.jpg') center/cover no-repeat;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)
+}
+
+.brand__name{
+    font-family:var(--fw-serif); 
+    letter-spacing:.08em; 
+    font-size:22px
+}
+
+nav ul{
+    display:flex; 
+    list-style:none; 
+    gap:22px; 
+    margin:0; 
+    padding:0
+}
+
+nav a{
+    opacity:.85; 
+    transition:opacity .25s var(--ease)
+}
+
+nav a:hover, nav a[aria-current="page"]{
+    opacity:1
+}
+
+/* Hero */
+.hero{
+    position:relative; 
+    min-height:100svh; 
+    display:grid;
+}
+
+.hero__media{
+    position:absolute; 
+    inset:0; overflow:hidden;
+}
+
+.hero video{
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    filter:grayscale(.05) contrast(1.05) brightness(.9)
+}
+
+.hero__overlay{
+    position:absolute;
+    inset:0; 
+    background:radial-gradient(1200px 600px at 70% 20%, rgba(0,0,0,.0), rgba(0,0,0,.55) 55%, rgba(0,0,0,.8) 100%)
+}
+
+.hero__content{
+    position:relative; 
+    z-index:2; 
+    display:grid; 
+    align-content:end; 
+    min-height:100svh
+}
+
+.hero__inner{
+    padding:28svh 0 14svh
+}
+
+.kicker{
+    color:var(--muted); 
+    letter-spacing:.28em; 
+    text-transform:uppercase; 
+    font-size:12px
+}
+
+.headline{
+    font-family:var(--fw-serif); 
+    font-size:clamp(28px,5vw,58px); 
+    line-height:1.05; margin:.6rem 0 1rem
+}
+
+.tagline{
+    max-width:700px; 
+    color:var(--muted)
+}
+
+.cta{
+    display:inline-flex; 
+    align-items:center; 
+    gap:10px; margin-top:24px; 
+    padding:12px 18px; 
+    border-radius:999px; 
+    border:1px solid rgba(255,255,255,.12); 
+    background:rgba(255,255,255,.04); 
+    box-shadow:var(--shadow); 
+    transition:transform .25s var(--ease), background .25s var(--ease)
+}
+
+.cta:hover{
+    transform:translateY(-2px); 
+    background:rgba(255,255,255,.08)
+}
+
+/* Sections */
+section{
+    padding:88px 0; 
+    border-top:1px solid var(--line)
+}
+
+section:first-of-type{
+    border-top:none
+}
+
+.section__title{
+    font-family:var(--fw-serif); 
+    font-size:clamp(22px,3.5vw,36px); 
+    margin:0 0 14px
+}
+
+.section__lead{
+    max-width:800px; 
+    color:var(--muted)
+}
+
+/* Histoire */
+.story{
+    display:grid; 
+    grid-template-columns:1.2fr .8fr; 
+    gap:40px; 
+    align-items:start
+}
+
+.story__panel{
+    border:1px solid var(--line); 
+    border-radius:var(--radius); 
+    overflow:hidden; 
+    background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)); 
+    box-shadow:var(--shadow)
+}
+
+.story__media{
+    aspect-ratio:4/3; 
+    background:linear-gradient(135deg, #222 0%, #111 100%); 
+    display:grid; 
+    place-items:center
+}
+
+.story__media::after{
+    content:"Atelier Noveight"; 
+    color:#777; 
+    letter-spacing:.15em; 
+    text-transform:uppercase; 
+    font-size:12px
+}
+
+.story__content{
+    padding:24px
+}
+
+.quote{
+    font-family:var(--fw-serif); 
+    font-size:20px; color:var(--accent); 
+    margin:0 0 12px
+}
+
+/* Galerie / Boutique */
+.filters{
+    display:flex; 
+    gap:10px; 
+    flex-wrap:wrap; 
+    margin:18px 0 26px
+}
+
+.chip{
+    padding:10px 14px; 
+    border-radius:999px; 
+    border:1px solid var(--line); 
+    background:#121212; 
+    cursor:pointer; 
+    transition:background .25s var(--ease), border-color .25s var(--ease)
+}
+
+.chip[aria-pressed="true"], .chip:hover{
+    background:#181818; border-color:#3a3a3a
+}
+
+.grid{
+    display:grid; 
+    grid-template-columns:repeat(12,1fr); 
+    gap:16px
+}
+.card{
+    grid-column:span 4; 
+    border:1px solid var(--line); 
+    border-radius:calc(var(--radius) + 2px); 
+    overflow:hidden; 
+    background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)); 
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease)
+}
+
+.card:hover{
+    transform:translateY(-4px); 
+    box-shadow:0 14px 40px rgba(0,0,0,.55)
+}
+
+.thumb{
+    position:relative; 
+    aspect-ratio:4/5; 
+    overflow:hidden
+}
+
+.thumb img{
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    transition:transform 1s var(--ease); 
+    filter:saturate(.92) contrast(1.02)
+}
+
+.card:hover .thumb img{
+    transform:scale(1.04)
+}
+
+.badge{
+    position:absolute; 
+    inset:auto 12px 12px auto; 
+    background:rgba(0,0,0,.6); 
+    padding:6px 10px; 
+    border-radius:999px; 
+    border:1px solid rgba(255,255,255,.12); 
+    font-size:12px
+}
+
+.card__body{
+    padding:16px 16px 18px
+}
+
+.card__title{
+    font-family:var(--fw-serif); 
+    font-size:18px; margin:0 0 6px
+}
+
+.meta{
+    color:var(--muted); 
+    font-size:13px
+}
+
+.actions{
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    gap:12px; margin-top:14px
+}
+
+.btn{
+    display:inline-flex; 
+    align-items:center;
+    gap:8px; 
+    padding:10px 14px; 
+    border-radius:999px; 
+    border:1px solid var(--line); 
+    background:#121212; 
+    cursor:pointer; 
+    transition:transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease)
+}
+
+.btn:hover{
+    transform:translateY(-2px); 
+    background:#181818; 
+    border-color:#3a3a3a
+}
+
+.btn--ghost{
+    background:transparent
+}
+
+/* Détail produit (dialog) */
+dialog.product{
+    border:none; 
+    padding:0; 
+    width:min(980px, 92vw); 
+    border-radius:22px; 
+    overflow:hidden; 
+    background:#0f0f0f; 
+    color:var(--ink); 
+    box-shadow:0 20px 80px rgba(0,0,0,.75)
+}
+
+dialog::backdrop{
+    background:rgba(0,0,0,.65); 
+    backdrop-filter:blur(3px)
+}
+
+.product__wrap{
+    display:grid; 
+    grid-template-columns:1.1fr .9fr
+}
+
+.product__media{
+    background:#111
+}
+
+.product__media img{
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    aspect-ratio:4/5
+}
+
+.product__content{
+    padding:24px 24px 18px
+}
+
+.serial{
+    display:inline-flex; 
+    gap:8px; 
+    align-items:center; 
+    font-size:12px; 
+    color:var(--muted); 
+    letter-spacing:.08em; 
+    text-transform:uppercase
+}
+
+.product__title{
+    font-family:var(--fw-serif); 
+    font-size:28px; 
+    margin:8px 0
+}
+
+.product__desc{
+    color:var(--muted)
+}
+
+.close-x{
+    position:absolute; 
+    inset:14px 14px auto auto; 
+    background:transparent; 
+    border:1px solid var(--line); 
+    border-radius:10px; 
+    padding:8px; 
+    cursor:pointer
+}
+
+/* Journal */
+.journal{
+    display:grid; 
+    grid-template-columns:repeat(3, 1fr); 
+    gap:18px
+}
+
+.entry{
+    border:1px solid var(--line); 
+    border-radius:var(--radius); 
+    overflow:hidden; 
+    background:#101010
+}
+
+.entry__media{
+    aspect-ratio:16/9; 
+    background:linear-gradient(135deg, #222 0%, #111 100%)
+}
+
+.entry__body{
+    padding:16px
+}
+
+/* Footer */
+footer{
+    border-top:1px solid var(--line); 
+    padding:40px 0 60px; 
+    color:var(--muted)
+}
+
+/* Utilities */
+.fade-in{
+    opacity:0; 
+    transform:translateY(12px); 
+    transition:opacity .8s var(--ease), transform .8s var(--ease)
+}
+.fade-in.is-inview{
+    opacity:1; 
+    transform:translateY(0)
+}
+
+/* Responsive */
+@media (max-width: 980px){
+    .story{grid-template-columns:1fr;}
+    .product__wrap{grid-template-columns:1fr}
+}
+
+@media (max-width: 860px){
+    .card{grid-column:span 6}
+    .journal{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width: 560px){
+    .card{grid-column:span 12}
+    .nav ul{gap:14px}
+    .headline{font-size:clamp(26px,7vw,50px)}
+}
+
+    </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#accueil">Aller au contenu</a>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="Noveight — Accueil">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <strong class="brand__name">NOVEIGHT</strong>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#histoire">L’Histoire</a></li>
+          <li><a href="#boutique">Boutique</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="accueil" class="hero" aria-label="Accueil">
+    <div class="hero__media" aria-hidden="true">
+      <!-- Remplacez src par votre vidéo. Fallback image via poster. -->
+      <video src="assets/video/lookbook.mp4" poster="assets/poster/lookbook.jpg" autoplay muted loop playsinline></video>
+      <div class="hero__overlay" aria-hidden="true"></div>
+    </div>
+    <div class="container hero__content">
+      <div class="hero__inner fade-in">
+        <div class="kicker">Galerie d’art vestimentaire</div>
+        <h1 class="headline">Chaque vêtement est une œuvre singulière, pensée pour durer.</h1>
+        <p class="tagline">Textures, matières et gestes de l’atelier mis en lumière. Une élégance discrète, personnelle. Une invitation à ressentir plutôt qu’à consommer.</p>
+        <a class="cta" href="#boutique" aria-label="Découvrir la collection">Découvrir la collection ↗</a>
+        <p style="margin-top:28px; color:var(--muted)"><em>« chez noveight viens prendre ce qui te rend unique »</em></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- HISTOIRE -->
+  <section id="histoire" aria-label="L’Histoire de Noveight">
+    <div class="container">
+      <h2 class="section__title fade-in">L’Histoire de Noveight</h2>
+      <p class="section__lead fade-in">Noveight naît d’une conviction : le vêtement peut être une œuvre d’art intime. Ici, chaque pièce est pensée comme un dialogue entre texture, coupe et geste. Luxe tranquille, émotions vraies, simplicité assumée.</p>
+
+      <div class="story" style="margin-top:26px">
+        <article class="story__panel fade-in">
+          <div class="story__media" aria-hidden="true"></div>
+          <div class="story__content">
+            <p class="quote">« Nous créons lentement, pour durer longtemps. »</p>
+            <p>Dans l’atelier, le temps suit le rythme des mains. Les matières naturelles, la laine, le coton mercerisé, le cuir nubuck — tout est choisi pour sa tenue, sa patine, sa mémoire. Chaque collection s’écrit comme une série limitée de chapitres.</p>
+          </div>
+        </article>
+        <article class="story__panel fade-in">
+          <div class="story__media" aria-hidden="true"></div>
+          <div class="story__content">
+            <p class="quote">Processus de création</p>
+            <p>Des croquis aux patronages, des premiers prototypes aux finitions à la main, la pièce évolue. Elle reçoit un <strong>numéro de série</strong> lorsqu’elle est unique, et un certificat d’authenticité lorsque l’édition est limitée.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUTIQUE / GALERIE -->
+  <section id="boutique" aria-label="Boutique — Galerie des pièces">
+    <div class="container">
+      <h2 class="section__title fade-in">Galerie des pièces uniques</h2>
+      <p class="section__lead fade-in">Chaque pièce est présentée comme une œuvre. Approchez — observez la texture.</p>
+
+      <div class="filters" role="toolbar" aria-label="Filtres de la galerie">
+        <button class="chip" data-filter="all" aria-pressed="true">Toutes</button>
+        <button class="chip" data-filter="nouveautes">Nouveautés</button>
+        <button class="chip" data-filter="edition">Éditions limitées</button>
+        <button class="chip" data-filter="unique">Pièces uniques</button>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- CARTE PRODUIT (Exemples : remplacez les images par vos visuels) -->
+        <!-- Utilisez data-* pour les filtres et le contenu du détail -->
+        <article class="card fade-in" data-tags="nouveautes edition" data-id="nv-008" data-title="La Laine Vivante — No.008" data-serial="N° 008 / 100" data-desc="Manteau en laine double face, tombé fluide, boutons en corne. Finition main au col et poignets." data-images='["assets/products/008-1.jpg","assets/products/008-2.jpg","assets/products/008-3.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/008-1.jpg" alt="Manteau en laine — texture de près"/><span class="badge">Édition</span></div>
+          <div class="card__body">
+            <h3 class="card__title">La Laine Vivante</h3>
+            <div class="meta">Manteau — N°008</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce La Laine Vivante">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fade-in" data-tags="unique" data-id="nv-021" data-title="Chemise Écru — Pièce unique" data-serial="N° Unique 021" data-desc="Popeline de coton mercerisé, coutures anglaises, bouton nacre. Pièce unique certifiée." data-images='["assets/products/021-1.jpg","assets/products/021-2.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/021-1.jpg" alt="Chemise écru — texture popeline"/><span class="badge">Unique</span></div>
+          <div class="card__body">
+            <h3 class="card__title">Chemise Écru</h3>
+            <div class="meta">Chemise — Pièce unique</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce Chemise Écru">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fade-in" data-tags="edition" data-id="nv-034" data-title="Veste Nubuck Sable — No.034" data-serial="N° 034 / 60" data-desc="Cuir nubuck grainé, poches plaquées, col officier souple. Intérieur coton bio." data-images='["assets/products/034-1.jpg","assets/products/034-2.jpg","assets/products/034-3.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/034-1.jpg" alt="Veste nubuck — grain du cuir"/><span class="badge">Édition</span></div>
+          <div class="card__body">
+            <h3 class="card__title">Veste Nubuck Sable</h3>
+            <div class="meta">Veste — N°034</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce Veste Nubuck Sable">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fade-in" data-tags="nouveautes" data-id="nv-041" data-title="Pantalon Drapé — No.041" data-serial="N° 041 / 90" data-desc="Laine froide, jambe droite, drapé souple. Passants généreux, pli marqué." data-images='["assets/products/041-1.jpg","assets/products/041-2.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/041-1.jpg" alt="Pantalon drapé — détail matière"/></div>
+          <div class="card__body">
+            <h3 class="card__title">Pantalon Drapé</h3>
+            <div class="meta">Pantalon — N°041</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce Pantalon Drapé">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fade-in" data-tags="edition" data-id="nv-055" data-title="Robe Nuit Profonde — No.055" data-serial="N° 055 / 40" data-desc="Crêpe de viscose, jeu de biais, dos nu. Mouvement fluide, tombé franc." data-images='["assets/products/055-1.jpg","assets/products/055-2.jpg","assets/products/055-3.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/055-1.jpg" alt="Robe nuit — crêpe en mouvement"/><span class="badge">Édition</span></div>
+          <div class="card__body">
+            <h3 class="card__title">Robe Nuit Profonde</h3>
+            <div class="meta">Robe — N°055</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce Robe Nuit Profonde">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fade-in" data-tags="unique" data-id="nv-061" data-title="Trench Atelier — Pièce unique" data-serial="N° Unique 061" data-desc="Gabardine de coton densifiée, martingale, coutures apparentes à la main." data-images='["assets/products/061-1.jpg","assets/products/061-2.jpg"]'>
+          <div class="thumb"><img loading="lazy" src="assets/products/061-1.jpg" alt="Trench atelier — gabardine"/><span class="badge">Unique</span></div>
+          <div class="card__body">
+            <h3 class="card__title">Trench Atelier</h3>
+            <div class="meta">Trench — Pièce unique</div>
+            <div class="actions">
+              <button class="btn js-open" aria-label="Voir la pièce Trench Atelier">Voir la pièce</button>
+              <button class="btn btn--ghost">Acquérir</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL / INSPIRATIONS (optionnel) -->
+  <section id="journal" aria-label="Journal — Inspirations">
+    <div class="container">
+      <h2 class="section__title fade-in">Journal</h2>
+      <p class="section__lead fade-in">Coulisses, matières, gestes. Un regard sur l’atelier et les inspirations.</p>
+
+      <div class="journal" style="margin-top:18px">
+        <article class="entry fade-in">
+          <div class="entry__media" aria-hidden="true"></div>
+          <div class="entry__body">
+            <h3 class="card__title">Le lin, une respiration</h3>
+            <p class="meta">Textures & matières</p>
+          </div>
+        </article>
+        <article class="entry fade-in">
+          <div class="entry__media" aria-hidden="true"></div>
+          <div class="entry__body">
+            <h3 class="card__title">Patine et mémoire du cuir</h3>
+            <p class="meta">Atelier</p>
+          </div>
+        </article>
+        <article class="entry fade-in">
+          <div class="entry__media" aria-hidden="true"></div>
+          <div class="entry__body">
+            <h3 class="card__title">Couper moins, couper juste</h3>
+            <p class="meta">Philosophie</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / PRESSE -->
+  <section id="contact" aria-label="Contact">
+    <div class="container">
+      <h2 class="section__title fade-in">Contact & Presse</h2>
+      <p class="section__lead fade-in">Pour les acquisitions, rendez-vous presse et collaborations.</p>
+
+      <div class="story" style="margin-top:12px">
+        <form class="story__panel fade-in" onsubmit="event.preventDefault(); alert('Merci, nous revenons vers vous très vite.'); this.reset();">
+          <div class="story__content">
+            <label class="meta" for="name">Nom</label>
+            <input id="name" name="name" required placeholder="Votre nom" style="width:100%; margin:6px 0 14px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0f0f0f; color:var(--ink)"/>
+            <label class="meta" for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="vous@exemple.com" style="width:100%; margin:6px 0 14px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0f0f0f; color:var(--ink)"/>
+            <label class="meta" for="msg">Message</label>
+            <textarea id="msg" name="msg" rows="5" required placeholder="Votre message" style="width:100%; margin:6px 0 14px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0f0f0f; color:var(--ink)"></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+          </div>
+        </form>
+        <aside class="story__panel fade-in">
+          <div class="story__content">
+            <p class="meta">Email</p>
+            <p><a href="mailto:atelier@noveight.com">atelier@noveight.com</a></p>
+            <p class="meta">Presse</p>
+            <p><a href="mailto:presse@noveight.com">presse@noveight.com</a></p>
+            <p class="meta">Instagram</p>
+            <p><a href="#">@noveight</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Noveight — Tous droits réservés.</div>
+      <div style="color:var(--muted)">Fait main, avec lenteur.</div>
+    </div>
+  </footer>
+
+  <!-- DIALOG: Détail produit -->
+  <dialog class="product" id="productDialog" aria-label="Détail de la pièce">
+    <button class="close-x" aria-label="Fermer" formmethod="dialog">✕</button>
+    <div class="product__wrap">
+      <div class="product__media">
+        <img id="pImage" alt="Visuel de la pièce" src="" />
+      </div>
+      <div class="product__content">
+        <span id="pSerial" class="serial">N° —</span>
+        <h3 id="pTitle" class="product__title">Titre de la pièce</h3>
+        <p id="pDesc" class="product__desc">Description</p>
+
+        <div style="display:flex; gap:8px; margin-top:18px; flex-wrap:wrap" id="pThumbs"></div>
+
+        <div class="actions" style="margin-top:24px">
+          <button class="btn">Acquérir cette pièce</button>
+          <form method="dialog"><button class="btn btn--ghost">Fermer</button></form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    
+    // Année automatique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection Observer pour .fade-in
+    const observer = new IntersectionObserver((entries)=>{
+        for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('is-inview'); observer.unobserve(e.target); }}
+    }, {threshold:.12});
+    document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+    // Nav: surligner lien actif selon l’ancre
+    function setActiveNav(){
+        const hash = location.hash || '#accueil';
+        document.querySelectorAll('nav a').forEach(a=>{
+            a.removeAttribute('aria-current');
+            if(a.getAttribute('href')===hash){ a.setAttribute('aria-current','page'); }
+        });
+    }
+    window.addEventListener('hashchange', setActiveNav);
+    setActiveNav();
+
+    // Filtres Galerie
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(ch=>{
+        ch.addEventListener('click', ()=>{
+            chips.forEach(c=>c.setAttribute('aria-pressed','false'));
+            ch.setAttribute('aria-pressed','true');
+            const f = ch.dataset.filter;
+            cards.forEach(card=>{
+                if(f==='all'){ card.style.display='block'; return; }
+                const tags = (card.dataset.tags||'').split(/\s+/);
+                card.style.display = tags.includes(f) ? 'block' : 'none';
+            });
+        });
+    });
+
+    // DIALOG Produit: ouverture depuis les cartes
+    const dialog = document.getElementById('productDialog');
+    const pImage = document.getElementById('pImage');
+    const pTitle = document.getElementById('pTitle');
+    const pSerial = document.getElementById('pSerial');
+    const pDesc = document.getElementById('pDesc');
+    const pThumbs = document.getElementById('pThumbs');
+
+    function openProduct(card){
+        const images = JSON.parse(card.dataset.images||'[]');
+        pImage.src = images[0] || '';
+        pImage.alt = card.querySelector('img')?.alt || 'Image de la pièce';
+        pTitle.textContent = card.dataset.title || 'Pièce Noveight';
+        pSerial.textContent = card.dataset.serial || 'N° —';
+        pDesc.textContent = card.dataset.desc || '';
+
+      // vignettes
+        pThumbs.innerHTML='';
+        images.forEach((src,i)=>{
+            const b = document.createElement('button');
+            b.className='btn btn--ghost'; b.type='button';
+            b.textContent = `Vue ${i+1}`;
+            b.addEventListener('click', ()=>{ pImage.src = src; });
+            pThumbs.appendChild(b);
+        });
+
+        if(typeof dialog.showModal === 'function') dialog.showModal();
+        else alert('Votre navigateur ne supporte pas dialog.');
+    }
+
+    document.querySelectorAll('.js-open').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+            const card = e.currentTarget.closest('.card');
+            openProduct(card);
+        });
+    });
+
+    // Esc pour fermer
+    document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape' && dialog.open){ dialog.close(); }
+    });
+
+    // Smooth scroll pour ancres
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+            const id = a.getAttribute('href');
+            if(id.length>1){
+                const el = document.querySelector(id);
+                if(el){ e.preventDefault(); window.history.pushState({}, '', id); setActiveNav(); el.scrollIntoView({behavior:'smooth'}); }
+            }
+        });
+    });
+
+  </script>
+</body>
+</html>
